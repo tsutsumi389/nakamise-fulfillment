@@ -18,7 +18,7 @@ type StopInput struct {
 }
 
 func (u Stop) Do(ctx context.Context, in StopInput) error {
-	if err := authn.RequireKind(ctx, authn.KindService); err != nil {
+	if err := authn.RequireService(ctx, "order"); err != nil {
 		return err
 	}
 	return u.Store.InTx(ctx, func(tx Tx) error {
